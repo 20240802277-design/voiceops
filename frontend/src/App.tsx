@@ -1,0 +1,25 @@
+// App.tsx — Router setup
+
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AppShell } from './components/Layout/AppShell';
+import { UploadPage } from './pages/UploadPage';
+import { ResultPage } from './pages/ResultPage';
+import { DashboardPage } from './pages/DashboardPage';
+import { WERReportPage } from './pages/WERReportPage';
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppShell>
+        <Routes>
+          <Route path="/" element={<UploadPage />} />
+          <Route path="/result/:jobId" element={<ResultPage />} />
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/wer" element={<WERReportPage />} />
+          {/* Fallback */}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AppShell>
+    </BrowserRouter>
+  );
+}

@@ -1,0 +1,149 @@
+2026-07-03 10:50:16,067 | INFO     | root:86 | Logging initialised: level=20, file=logs/transcription_20260703.log
+2026-07-03 10:50:16,072 | INFO     | app.database:77 | Database initialized successfully at ./voiceops.db
+2026-07-03 10:50:16,072 | INFO     | app.main:116 | VoiceOps Sentinel starting up | ASR_BACKEND=whisper | MAX_FILE_SIZE=26214400 bytes
+2026-07-03 10:51:02,969 | INFO     | app.main:351 | File received: name=freesound_community-nem_070725-60173.mp3, content_type=audio/mpeg
+2026-07-03 10:51:02,974 | INFO     | app.main:370 | File spooled: name=freesound_community-nem_070725-60173.mp3, size=11934144 bytes
+2026-07-03 10:51:02,975 | INFO     | app.preprocessor:205 | Preprocessing started: freesound_community-nem_070725-60173.mp3
+2026-07-03 10:51:03,745 | INFO     | app.preprocessor:227 | Preprocessing complete: file=freesound_community-nem_070725-60173.mp3, duration=1491.77s, preprocessing_time=0.771s, output=preprocessed_freesound_community-nem_070725-60173.wav
+2026-07-03 10:51:03,747 | INFO     | app.transcriber:607 | Transcription dispatched: backend=whisper, file=freesound_community-nem_070725-60173.mp3, duration=1491.77s
+2026-07-03 10:51:03,787 | INFO     | app.transcriber:144 | Calling Whisper API: file=preprocessed_freesound_community-nem_070725-60173.wav, model=whisper-1
+2026-07-03 10:51:34,015 | INFO     | httpx:1025 | HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 401 Unauthorized"
+2026-07-03 10:51:34,017 | WARNING  | app.transcriber:631 | Whisper ASR returned 401/unauthorized. Falling back to local Mock ASR. Error: Invalid OpenAI API key (401): Error code: 401 - {'error': {'message': 'Incorrect API key provided: sk-.... You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'code': 'invalid_api_key', 'param': None}, 'status': 401}
+2026-07-03 10:51:34,018 | INFO     | app.transcriber:445 | Using mock transcription backend for file=freesound_community-nem_070725-60173.mp3
+2026-07-03 10:51:34,640 | INFO     | presidio-analyzer:40 | Using device of type: cpu
+2026-07-03 10:51:34,804 | WARNING  | app.sentiment:21 | transformers/torch not installed. Using robust lexical fallback for sentiment analysis.
+2026-07-03 10:51:35,025 | INFO     | presidio-analyzer:110 | Created NLP engine: spacy. Loaded models: ['en']
+2026-07-03 10:51:35,025 | INFO     | presidio-analyzer:79 | registry not provided, creating default.
+2026-07-03 10:51:35,036 | INFO     | presidio-analyzer:60 | Loaded recognizer: CreditCardRecognizer
+2026-07-03 10:51:35,036 | INFO     | presidio-analyzer:60 | Loaded recognizer: CreditCardRecognizer
+2026-07-03 10:51:35,036 | INFO     | presidio-analyzer:60 | Loaded recognizer: CreditCardRecognizer
+2026-07-03 10:51:35,036 | INFO     | presidio-analyzer:60 | Loaded recognizer: CreditCardRecognizer
+2026-07-03 10:51:35,037 | INFO     | presidio-analyzer:60 | Loaded recognizer: UsBankRecognizer
+2026-07-03 10:51:35,037 | INFO     | presidio-analyzer:60 | Loaded recognizer: UsLicenseRecognizer
+2026-07-03 10:51:35,037 | INFO     | presidio-analyzer:60 | Loaded recognizer: UsItinRecognizer
+2026-07-03 10:51:35,037 | INFO     | presidio-analyzer:60 | Loaded recognizer: UsPassportRecognizer
+2026-07-03 10:51:35,037 | INFO     | presidio-analyzer:60 | Loaded recognizer: UsSsnRecognizer
+2026-07-03 10:51:35,037 | INFO     | presidio-analyzer:60 | Loaded recognizer: NhsRecognizer
+2026-07-03 10:51:35,037 | INFO     | presidio-analyzer:60 | Loaded recognizer: EsNifRecognizer
+2026-07-03 10:51:35,037 | INFO     | presidio-analyzer:60 | Loaded recognizer: EsNieRecognizer
+2026-07-03 10:51:35,037 | INFO     | presidio-analyzer:60 | Loaded recognizer: ItDriverLicenseRecognizer
+2026-07-03 10:51:35,037 | INFO     | presidio-analyzer:60 | Loaded recognizer: ItFiscalCodeRecognizer
+2026-07-03 10:51:35,037 | INFO     | presidio-analyzer:60 | Loaded recognizer: ItVatCodeRecognizer
+2026-07-03 10:51:35,038 | INFO     | presidio-analyzer:60 | Loaded recognizer: ItIdentityCardRecognizer
+2026-07-03 10:51:35,038 | INFO     | presidio-analyzer:60 | Loaded recognizer: ItPassportRecognizer
+2026-07-03 10:51:35,038 | INFO     | presidio-analyzer:60 | Loaded recognizer: PlPeselRecognizer
+2026-07-03 10:51:35,038 | INFO     | presidio-analyzer:60 | Loaded recognizer: CryptoRecognizer
+2026-07-03 10:51:35,038 | INFO     | presidio-analyzer:60 | Loaded recognizer: DateRecognizer
+2026-07-03 10:51:35,038 | INFO     | presidio-analyzer:60 | Loaded recognizer: EmailRecognizer
+2026-07-03 10:51:35,038 | INFO     | presidio-analyzer:60 | Loaded recognizer: IbanRecognizer
+2026-07-03 10:51:35,038 | INFO     | presidio-analyzer:60 | Loaded recognizer: IpRecognizer
+2026-07-03 10:51:35,038 | INFO     | presidio-analyzer:60 | Loaded recognizer: MedicalLicenseRecognizer
+2026-07-03 10:51:35,038 | INFO     | presidio-analyzer:60 | Loaded recognizer: MacAddressRecognizer
+2026-07-03 10:51:35,038 | INFO     | presidio-analyzer:60 | Loaded recognizer: PhoneRecognizer
+2026-07-03 10:51:35,039 | INFO     | presidio-analyzer:60 | Loaded recognizer: UrlRecognizer
+2026-07-03 10:51:35,039 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - CreditCardRecognizer supported languages: es, registry supported languages: en
+2026-07-03 10:51:35,039 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - CreditCardRecognizer supported languages: it, registry supported languages: en
+2026-07-03 10:51:35,039 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - CreditCardRecognizer supported languages: pl, registry supported languages: en
+2026-07-03 10:51:35,039 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - EsNifRecognizer supported languages: es, registry supported languages: en
+2026-07-03 10:51:35,039 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - EsNieRecognizer supported languages: es, registry supported languages: en
+2026-07-03 10:51:35,039 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - ItDriverLicenseRecognizer supported languages: it, registry supported languages: en
+2026-07-03 10:51:35,039 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - ItFiscalCodeRecognizer supported languages: it, registry supported languages: en
+2026-07-03 10:51:35,039 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - ItVatCodeRecognizer supported languages: it, registry supported languages: en
+2026-07-03 10:51:35,039 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - ItIdentityCardRecognizer supported languages: it, registry supported languages: en
+2026-07-03 10:51:35,039 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - ItPassportRecognizer supported languages: it, registry supported languages: en
+2026-07-03 10:51:35,039 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - PlPeselRecognizer supported languages: pl, registry supported languages: en
+2026-07-03 10:51:35,039 | INFO     | presidio-analyzer:60 | Loaded recognizer: SpacyRecognizer
+2026-07-03 10:51:35,039 | INFO     | app.pii_redactor:44 | Presidio Analyzer/Anonymizer engines initialized successfully using en_core_web_sm.
+2026-07-03 10:51:35,955 | INFO     | httpx:1025 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-07-03 10:51:35,956 | ERROR    | app.action_extractor:65 | OpenAI action item extraction failed: Error code: 401 - {'error': {'message': 'Incorrect API key provided: sk-.... You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'code': 'invalid_api_key', 'param': None}, 'status': 401}. Using heuristic fallback.
+2026-07-03 10:51:35,984 | WARNING  | presidio-analyzer:272 | Entity MONEY is not mapped to a Presidio entity, but keeping anyway. Add to `NerModelConfiguration.labels_to_ignore` to remove.
+2026-07-03 10:51:35,998 | WARNING  | presidio-analyzer:272 | Entity MONEY is not mapped to a Presidio entity, but keeping anyway. Add to `NerModelConfiguration.labels_to_ignore` to remove.
+2026-07-03 10:51:36,009 | INFO     | app.database:154 | Call record inserted: 05cc55cd-b242-409b-a3b0-8d8fdefe9678
+2026-07-03 10:51:36,509 | INFO     | httpx:1025 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-07-03 10:51:36,513 | WARNING  | app.summarizer:106 | GPT summarisation failed (Error code: 401 - {'error': {'message': 'Incorrect API key provided: sk-.... You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'code': 'invalid_api_key', 'param': None}, 'status': 401}). Using extractive fallback.
+2026-07-03 10:51:36,514 | INFO     | app.summarizer:72 | Summary generated: engine=extractive latency=504.0ms
+2026-07-03 10:51:36,514 | INFO     | app.latency_tracker:62 | LATENCY job_id=05cc55cd-b242-409b-a3b0-8d8fdefe9678 preprocess=772ms transcribe=32263ms intelligence=504ms total=33544ms [✅ OK]
+2026-07-03 10:51:36,518 | INFO     | app.database:196 | Updated intelligence fields for call: 05cc55cd-b242-409b-a3b0-8d8fdefe9678
+2026-07-03 10:51:36,542 | INFO     | app.main:482 | Saved persistent audio for streaming: /Users/sharma/voicetech/voiceops-sentinel/data/audio/05cc55cd-b242-409b-a3b0-8d8fdefe9678.wav
+2026-07-03 10:51:36,542 | INFO     | app.main:484 | Transcription complete: job_id=05cc55cd-b242-409b-a3b0-8d8fdefe9678, segments=4, duration=1491.77s, wer=N/A
+2026-07-03 10:58:47,709 | INFO     | app.main:122 | VoiceOps Sentinel shutting down…
+2026-07-03 10:58:48,272 | INFO     | root:86 | Logging initialised: level=20, file=logs/transcription_20260703.log
+2026-07-03 10:58:48,278 | INFO     | app.database:77 | Added 'asr_backend' column to calls table
+2026-07-03 10:58:48,278 | INFO     | app.database:80 | Database initialized successfully at ./voiceops.db
+2026-07-03 10:58:48,278 | INFO     | app.main:116 | VoiceOps Sentinel starting up | ASR_BACKEND=whisper | MAX_FILE_SIZE=26214400 bytes
+2026-07-03 10:58:56,054 | INFO     | app.main:122 | VoiceOps Sentinel shutting down…
+2026-07-03 10:58:56,431 | INFO     | root:86 | Logging initialised: level=20, file=logs/transcription_20260703.log
+2026-07-03 10:58:56,433 | INFO     | app.database:80 | Database initialized successfully at ./voiceops.db
+2026-07-03 10:58:56,433 | INFO     | app.main:116 | VoiceOps Sentinel starting up | ASR_BACKEND=whisper | MAX_FILE_SIZE=26214400 bytes
+2026-07-03 10:59:08,960 | INFO     | app.main:122 | VoiceOps Sentinel shutting down…
+2026-07-03 10:59:09,345 | INFO     | root:86 | Logging initialised: level=20, file=logs/transcription_20260703.log
+2026-07-03 10:59:09,348 | INFO     | app.database:80 | Database initialized successfully at ./voiceops.db
+2026-07-03 10:59:09,348 | INFO     | app.main:116 | VoiceOps Sentinel starting up | ASR_BACKEND=whisper | MAX_FILE_SIZE=26214400 bytes
+2026-07-03 11:00:58,648 | INFO     | app.main:122 | VoiceOps Sentinel shutting down…
+2026-07-03 11:00:59,234 | INFO     | root:86 | Logging initialised: level=20, file=logs/transcription_20260703.log
+2026-07-03 11:00:59,239 | INFO     | app.database:80 | Database initialized successfully at ./voiceops.db
+2026-07-03 11:00:59,239 | INFO     | app.main:116 | VoiceOps Sentinel starting up | ASR_BACKEND=whisper | MAX_FILE_SIZE=26214400 bytes
+2026-07-03 11:03:14,543 | INFO     | app.main:351 | File received: name=freesound_community-nem_070725-60173.mp3, content_type=audio/mpeg
+2026-07-03 11:03:14,550 | INFO     | app.main:370 | File spooled: name=freesound_community-nem_070725-60173.mp3, size=11934144 bytes
+2026-07-03 11:03:14,551 | INFO     | app.preprocessor:205 | Preprocessing started: freesound_community-nem_070725-60173.mp3
+2026-07-03 11:03:15,272 | INFO     | app.preprocessor:227 | Preprocessing complete: file=freesound_community-nem_070725-60173.mp3, duration=1491.77s, preprocessing_time=0.721s, output=preprocessed_freesound_community-nem_070725-60173.wav
+2026-07-03 11:03:15,273 | INFO     | app.transcriber:607 | Transcription dispatched: backend=whisper, file=freesound_community-nem_070725-60173.mp3, duration=1491.77s
+2026-07-03 11:03:15,322 | INFO     | app.transcriber:144 | Calling Whisper API: file=preprocessed_freesound_community-nem_070725-60173.wav, model=whisper-1
+2026-07-03 11:03:29,399 | INFO     | httpx:1025 | HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 401 Unauthorized"
+2026-07-03 11:03:29,402 | WARNING  | app.transcriber:631 | Whisper ASR returned 401/unauthorized. Falling back to local Mock ASR. Error: Invalid OpenAI API key (401): Error code: 401 - {'error': {'message': 'Incorrect API key provided: sk-.... You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'code': 'invalid_api_key', 'param': None}, 'status': 401}
+2026-07-03 11:03:29,403 | INFO     | app.transcriber:445 | Using mock transcription backend for file=freesound_community-nem_070725-60173.mp3
+2026-07-03 11:03:29,991 | INFO     | presidio-analyzer:40 | Using device of type: cpu
+2026-07-03 11:03:30,148 | WARNING  | app.sentiment:21 | transformers/torch not installed. Using robust lexical fallback for sentiment analysis.
+2026-07-03 11:03:30,354 | INFO     | presidio-analyzer:110 | Created NLP engine: spacy. Loaded models: ['en']
+2026-07-03 11:03:30,354 | INFO     | presidio-analyzer:79 | registry not provided, creating default.
+2026-07-03 11:03:30,363 | INFO     | presidio-analyzer:60 | Loaded recognizer: CreditCardRecognizer
+2026-07-03 11:03:30,363 | INFO     | presidio-analyzer:60 | Loaded recognizer: CreditCardRecognizer
+2026-07-03 11:03:30,363 | INFO     | presidio-analyzer:60 | Loaded recognizer: CreditCardRecognizer
+2026-07-03 11:03:30,363 | INFO     | presidio-analyzer:60 | Loaded recognizer: CreditCardRecognizer
+2026-07-03 11:03:30,364 | INFO     | presidio-analyzer:60 | Loaded recognizer: UsBankRecognizer
+2026-07-03 11:03:30,364 | INFO     | presidio-analyzer:60 | Loaded recognizer: UsLicenseRecognizer
+2026-07-03 11:03:30,364 | INFO     | presidio-analyzer:60 | Loaded recognizer: UsItinRecognizer
+2026-07-03 11:03:30,364 | INFO     | presidio-analyzer:60 | Loaded recognizer: UsPassportRecognizer
+2026-07-03 11:03:30,364 | INFO     | presidio-analyzer:60 | Loaded recognizer: UsSsnRecognizer
+2026-07-03 11:03:30,364 | INFO     | presidio-analyzer:60 | Loaded recognizer: NhsRecognizer
+2026-07-03 11:03:30,364 | INFO     | presidio-analyzer:60 | Loaded recognizer: EsNifRecognizer
+2026-07-03 11:03:30,364 | INFO     | presidio-analyzer:60 | Loaded recognizer: EsNieRecognizer
+2026-07-03 11:03:30,364 | INFO     | presidio-analyzer:60 | Loaded recognizer: ItDriverLicenseRecognizer
+2026-07-03 11:03:30,364 | INFO     | presidio-analyzer:60 | Loaded recognizer: ItFiscalCodeRecognizer
+2026-07-03 11:03:30,364 | INFO     | presidio-analyzer:60 | Loaded recognizer: ItVatCodeRecognizer
+2026-07-03 11:03:30,364 | INFO     | presidio-analyzer:60 | Loaded recognizer: ItIdentityCardRecognizer
+2026-07-03 11:03:30,364 | INFO     | presidio-analyzer:60 | Loaded recognizer: ItPassportRecognizer
+2026-07-03 11:03:30,365 | INFO     | presidio-analyzer:60 | Loaded recognizer: PlPeselRecognizer
+2026-07-03 11:03:30,365 | INFO     | presidio-analyzer:60 | Loaded recognizer: CryptoRecognizer
+2026-07-03 11:03:30,365 | INFO     | presidio-analyzer:60 | Loaded recognizer: DateRecognizer
+2026-07-03 11:03:30,365 | INFO     | presidio-analyzer:60 | Loaded recognizer: EmailRecognizer
+2026-07-03 11:03:30,365 | INFO     | presidio-analyzer:60 | Loaded recognizer: IbanRecognizer
+2026-07-03 11:03:30,365 | INFO     | presidio-analyzer:60 | Loaded recognizer: IpRecognizer
+2026-07-03 11:03:30,365 | INFO     | presidio-analyzer:60 | Loaded recognizer: MedicalLicenseRecognizer
+2026-07-03 11:03:30,365 | INFO     | presidio-analyzer:60 | Loaded recognizer: MacAddressRecognizer
+2026-07-03 11:03:30,365 | INFO     | presidio-analyzer:60 | Loaded recognizer: PhoneRecognizer
+2026-07-03 11:03:30,365 | INFO     | presidio-analyzer:60 | Loaded recognizer: UrlRecognizer
+2026-07-03 11:03:30,365 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - CreditCardRecognizer supported languages: es, registry supported languages: en
+2026-07-03 11:03:30,365 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - CreditCardRecognizer supported languages: it, registry supported languages: en
+2026-07-03 11:03:30,365 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - CreditCardRecognizer supported languages: pl, registry supported languages: en
+2026-07-03 11:03:30,365 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - EsNifRecognizer supported languages: es, registry supported languages: en
+2026-07-03 11:03:30,365 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - EsNieRecognizer supported languages: es, registry supported languages: en
+2026-07-03 11:03:30,365 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - ItDriverLicenseRecognizer supported languages: it, registry supported languages: en
+2026-07-03 11:03:30,365 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - ItFiscalCodeRecognizer supported languages: it, registry supported languages: en
+2026-07-03 11:03:30,365 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - ItVatCodeRecognizer supported languages: it, registry supported languages: en
+2026-07-03 11:03:30,366 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - ItIdentityCardRecognizer supported languages: it, registry supported languages: en
+2026-07-03 11:03:30,366 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - ItPassportRecognizer supported languages: it, registry supported languages: en
+2026-07-03 11:03:30,366 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - PlPeselRecognizer supported languages: pl, registry supported languages: en
+2026-07-03 11:03:30,366 | INFO     | presidio-analyzer:60 | Loaded recognizer: SpacyRecognizer
+2026-07-03 11:03:30,366 | INFO     | app.pii_redactor:44 | Presidio Analyzer/Anonymizer engines initialized successfully using en_core_web_sm.
+2026-07-03 11:03:31,131 | INFO     | httpx:1025 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-07-03 11:03:31,134 | ERROR    | app.action_extractor:65 | OpenAI action item extraction failed: Error code: 401 - {'error': {'message': 'Incorrect API key provided: sk-.... You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'code': 'invalid_api_key', 'param': None}, 'status': 401}. Using heuristic fallback.
+2026-07-03 11:03:31,171 | WARNING  | presidio-analyzer:272 | Entity MONEY is not mapped to a Presidio entity, but keeping anyway. Add to `NerModelConfiguration.labels_to_ignore` to remove.
+2026-07-03 11:03:31,175 | INFO     | app.database:159 | Call record inserted: 944f086e-2d1f-4e59-aeac-6582f6496e4f
+2026-07-03 11:03:31,650 | INFO     | httpx:1025 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-07-03 11:03:31,652 | WARNING  | app.summarizer:106 | GPT summarisation failed (Error code: 401 - {'error': {'message': 'Incorrect API key provided: sk-.... You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'code': 'invalid_api_key', 'param': None}, 'status': 401}). Using extractive fallback.
+2026-07-03 11:03:31,655 | INFO     | app.summarizer:72 | Summary generated: engine=extractive latency=477.7ms
+2026-07-03 11:03:31,656 | INFO     | app.latency_tracker:62 | LATENCY job_id=944f086e-2d1f-4e59-aeac-6582f6496e4f preprocess=723ms transcribe=15904ms intelligence=478ms total=17112ms [✅ OK]
+2026-07-03 11:03:31,659 | INFO     | app.database:201 | Updated intelligence fields for call: 944f086e-2d1f-4e59-aeac-6582f6496e4f
+2026-07-03 11:03:31,682 | INFO     | app.main:482 | Saved persistent audio for streaming: /Users/sharma/voicetech/voiceops-sentinel/data/audio/944f086e-2d1f-4e59-aeac-6582f6496e4f.wav
+2026-07-03 11:03:31,682 | INFO     | app.main:484 | Transcription complete: job_id=944f086e-2d1f-4e59-aeac-6582f6496e4f, segments=4, duration=1491.77s, wer=N/A

@@ -321,6 +321,18 @@ voiceops-sentinel/
 
 ---
 
+## 🛠️ Recent Changes & Bug Fixes
+
+1. **Dashboard Crash Resolution**: Fixed a frontend crash (`TypeError: Cannot read properties of undefined` on `flagged_count.toLocaleString()`) by mapping `flagged_count` and providing `backend_breakdown` in the backend metrics returned by the `/stats` endpoint.
+2. **ASR Backend Metadata Persistence**:
+   - Upgraded the database schema with a persistent `asr_backend` column.
+   - Modified `insert_call()`, `/calls`, and `/calls/{job_id}` endpoints to persist and return the active transcriber backend (e.g. `whisper`, `deepgram`, `mock`).
+3. **Show/Hide PII Redaction Toggle**: Fixed the unredacted transcript/segment access on the frontend details page. The transcriber now preserves the clear original transcript in `full_transcript` and `segments`, saving the redacted content in `redacted_transcript`. This allows the UI toggle button to successfully swap between clear names/emails and redacted placeholders.
+4. **Python 3.13 Compatibility**: Fixed `ModuleNotFoundError: No module named 'audioop'` (caused by `audioop` removal in Python 3.13) by incorporating `audioop-lts` to support local `pydub` conversions.
+5. **CORS MediaElementAudioSource Fix**: Set the `crossOrigin = 'anonymous'` property directly on instantiation of the `Audio` element in the `useAudioPlayer` hook to prevent browser security blocks (which outputted zeroes and silenced audio playback).
+
+---
+
 ## 🔐 Security & Best Practices
 
 1. **Environment Separation**: API keys are loaded via `.env` files and never committed to version control.

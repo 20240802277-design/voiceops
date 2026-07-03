@@ -430,13 +430,13 @@ function renderDetailsPane() {
                 </span>
                 <span style="font-size:0.75rem; color:var(--text-secondary); font-family:monospace;" id="audio-time-label">0.0s / ${formatDuration(selectedCall.duration_seconds)}</span>
             </div>
-            <div style="display:flex; gap:0.75rem; align-items:center; margin-top:0.75rem;">
-                <button class="nav-btn" id="audio-play-btn" onclick="toggleAudioPlayback()" style="padding: 0.35rem 0.85rem; font-size:0.75rem; background: var(--accent-blue); box-shadow:none; display:flex; align-items:center; gap:0.25rem;">
+            <div style="display:flex; gap:0.5rem; align-items:center; margin-top:0.75rem; flex-wrap: wrap;">
+                <button class="nav-btn" id="audio-play-btn" onclick="toggleAudioPlayback()" style="padding: 0.35rem 0.85rem; font-size:0.75rem; background: var(--accent-blue); box-shadow:none; display:flex; align-items:center; gap:0.25rem; margin: 0;">
                     <span id="play-btn-icon">▶</span> <span id="play-btn-text">Play Call</span>
                 </button>
-                <button class="btn-secondary" id="audio-stop-btn" onclick="stopAudioPlayback()" style="padding: 0.35rem 0.85rem; font-size:0.75rem;">⏹ Stop</button>
+                <button class="btn-secondary" id="audio-stop-btn" onclick="stopAudioPlayback()" style="padding: 0.35rem 0.85rem; font-size:0.75rem; margin: 0;">⏹ Stop</button>
                 
-                <select id="playback-speed-selector" class="search-input" onchange="changePlaybackSpeed()" style="width: auto; max-width: 75px; padding: 0.25rem; font-size: 0.75rem; height: 30px; margin: 0; line-height: 1;">
+                <select id="playback-speed-selector" class="search-input" onchange="changePlaybackSpeed()" style="width: auto; max-width: 70px; padding: 0.25rem; font-size: 0.75rem; height: 30px; margin: 0; line-height: 1;" title="Playback Speed">
                     <option value="0.5">0.5x</option>
                     <option value="1.0" selected>1.0x</option>
                     <option value="1.25">1.25x</option>
@@ -444,14 +444,22 @@ function renderDetailsPane() {
                     <option value="2.0">2.0x</option>
                 </select>
 
+                <select id="tts-voice-selector" class="search-input" onchange="changeTTSVoice()" style="width: auto; max-width: 120px; padding: 0.25rem; font-size: 0.75rem; height: 30px; margin: 0; line-height: 1;" title="Select TTS Voice (Fallback)">
+                    <option value="">Loading Voices...</option>
+                </select>
+
+                <button id="voice-clarity-btn" class="btn-secondary" onclick="toggleVoiceClarity()" style="padding: 0.25rem 0.5rem; font-size:0.725rem; height: 30px; display:flex; align-items:center; gap:0.15rem; margin: 0;" title="Enhance voice clarity & pitch">
+                    🔊 Normal
+                </button>
+
                 <!-- Clickable Progress Track -->
-                <div id="audio-progress-track" onclick="onProgressTrackClick(event)" style="flex:1; height:6px; background:var(--border-color); border-radius:3px; position:relative; cursor:pointer; overflow:hidden;">
+                <div id="audio-progress-track" onclick="onProgressTrackClick(event)" style="flex:1; min-width: 100px; height:6px; background:var(--border-color); border-radius:3px; position:relative; cursor:pointer; overflow:hidden;">
                     <div id="audio-progress-bar" style="position:absolute; top:0; left:0; width:0%; height:100%; background:var(--accent-blue); transition: width 0.05s linear;"></div>
                 </div>
             </div>
             
             <!-- Hidden native audio element -->
-            <audio id="active-call-audio" src="${API_URL}/calls/${selectedCall.job_id}/audio" style="display:none;" ontimeupdate="onAudioTimeUpdate()" onended="onAudioEnded()" onerror="onAudioError()"></audio>
+            <audio id="active-call-audio" crossorigin="anonymous" src="${API_URL}/calls/${selectedCall.job_id}/audio" style="display:none;" ontimeupdate="onAudioTimeUpdate()" onended="onAudioEnded()" onerror="onAudioError()"></audio>
             
             <p style="font-size:0.6875rem; color:var(--text-secondary); margin-top:0.35rem;">💡 Click any segment below to seek &amp; play from that moment. Tracks active segment in real-time.</p>
         </div>
@@ -472,6 +480,20 @@ function renderDetailsPane() {
             </div>
         </div>
     `;
+
+    // Populate voices and set active states asynchronously after DOM update
+    setTimeout(() => {
+        populateTTSVoices();
+        if (voiceClarityEnabled) {
+            const btn = document.getElementById('voice-clarity-btn');
+            if (btn) {
+                btn.innerText = "✨ Clear Voice";
+                btn.style.borderColor = "var(--accent-green)";
+                btn.style.color = "var(--accent-green)";
+            }
+            applyVoiceClarity(true);
+        }
+    }, 50);
 }
 
 
@@ -729,15 +751,30 @@ function playSegmentText(text, startTime) {
 
     speechSynthUtterance = new SpeechSynthesisUtterance(spokenText);
     
-    speechSynthUtterance.rate = 1.0;
-    speechSynthUtterance.pitch = 1.0;
+    // Set selected voice
+    const selector = document.getElementById('tts-voice-selector');
+    if (selector && selector.value) {
+        const voices = window.speechSynthesis.getVoices();
+        const selectedVoice = voices.find(v => v.name === selector.value);
+        if (selectedVoice) {
+            speechSynthUtterance.voice = selectedVoice;
+        }
+    }
+    
+    // Set rate matching playback speed
+    const speedSelector = document.getElementById('playback-speed-selector');
+    const speedVal = speedSelector ? parseFloat(speedSelector.value) : 1.0;
+    speechSynthUtterance.rate = speedVal;
+    
+    // Elevate pitch slightly (1.15) for clarity and girl-like voice characteristics
+    speechSynthUtterance.pitch = 1.15;
 
     // Simulate progress bar movement
-    const duration = Math.max(2, spokenText.split(' ').length * 0.4);
+    const duration = Math.max(2, spokenText.split(' ').length * 0.4) / speedVal;
     const start = Date.now();
     const progressInterval = setInterval(() => {
-        const elapsed = (Date.now() - start) / 1000;
-        const percent = Math.min(100, (elapsed / duration) * 100);
+        const elapsed = ((Date.now() - start) / 1000) * speedVal;
+        const percent = Math.min(100, (elapsed / (duration * speedVal)) * 100);
         const progressBar = document.getElementById('audio-progress-bar');
         const timeLabel = document.getElementById('audio-time-label');
         
@@ -747,7 +784,7 @@ function playSegmentText(text, startTime) {
             timeLabel.innerText = `${currentSimTime.toFixed(1)}s / ${formatDuration(selectedCall.duration_seconds)}`;
         }
 
-        if (elapsed >= duration) {
+        if (elapsed >= (duration * speedVal)) {
             clearInterval(progressInterval);
         }
     }, 100);
@@ -1390,5 +1427,124 @@ async function removeCallTag(jobId, tagVal) {
         }
     } catch (err) {
         console.error('Error removing tag:', err);
+    }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Fallback TTS Voices Loading & Selected Voice Persistence
+// ─────────────────────────────────────────────────────────────────────────────
+let selectedTTSVoiceName = '';
+
+function populateTTSVoices() {
+    const selector = document.getElementById('tts-voice-selector');
+    if (!selector) return;
+    
+    const voices = window.speechSynthesis.getVoices();
+    selector.innerHTML = '';
+    
+    // Filter to English/Hindi or general voices, sort them so English is first
+    const englishHindiVoices = voices.filter(v => v.lang.startsWith('en') || v.lang.startsWith('hi'));
+    const otherVoices = voices.filter(v => !v.lang.startsWith('en') && !v.lang.startsWith('hi'));
+    const sortedVoices = [...englishHindiVoices, ...otherVoices];
+    
+    if (sortedVoices.length === 0) {
+        selector.innerHTML = `<option value="">System Default Voice</option>`;
+        return;
+    }
+    
+    let defaultIndex = 0;
+    const femaleKeywords = ["samantha", "zira", "karen", "victoria", "moira", "tessa", "hazel", "susan", "google us english", "female", "natural"];
+    
+    sortedVoices.forEach((voice, idx) => {
+        const option = document.createElement('option');
+        option.value = voice.name;
+        option.textContent = `${voice.name} (${voice.lang})`;
+        
+        // Match previously selected voice if any
+        if (selectedTTSVoiceName && voice.name === selectedTTSVoiceName) {
+            defaultIndex = idx;
+        } else if (!selectedTTSVoiceName) {
+            // Otherwise try to auto-select a clear female voice by default
+            const nameLower = voice.name.toLowerCase();
+            const isFemale = femaleKeywords.some(keyword => nameLower.includes(keyword));
+            if (isFemale && defaultIndex === 0) {
+                defaultIndex = idx;
+            }
+        }
+        
+        selector.appendChild(option);
+    });
+    
+    selector.selectedIndex = defaultIndex;
+    if (sortedVoices[defaultIndex]) {
+        selectedTTSVoiceName = sortedVoices[defaultIndex].name;
+    }
+}
+
+function changeTTSVoice() {
+    const selector = document.getElementById('tts-voice-selector');
+    if (selector) {
+        selectedTTSVoiceName = selector.value;
+    }
+}
+
+// Listen for asynchronous voice loading in browsers
+if (window.speechSynthesis) {
+    if (window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = () => {
+            populateTTSVoices();
+        };
+    }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Audio Element Voice Clarity & Web Audio Filter
+// ─────────────────────────────────────────────────────────────────────────────
+let voiceClarityEnabled = false;
+let audioCtx = null;
+let audioSource = null;
+let biquadFilter = null;
+
+function initWebAudioFilter(audioElement) {
+    if (audioCtx) return; // Already initialized
+    try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+        audioSource = audioCtx.createMediaElementSource(audioElement);
+        
+        // Create high-shelf filter to boost vocal clarity range (highs)
+        biquadFilter = audioCtx.createBiquadFilter();
+        biquadFilter.type = 'highshelf';
+        biquadFilter.frequency.value = 1200; // Boost frequencies above 1.2kHz for bright female-like clarity
+        biquadFilter.gain.value = 0; // Default flat
+        
+        audioSource.connect(biquadFilter);
+        biquadFilter.connect(audioCtx.destination);
+    } catch (e) {
+        console.error("Failed to initialize Web Audio filter:", e);
+    }
+}
+
+function applyVoiceClarity(enable) {
+    const audio = document.getElementById('active-call-audio');
+    if (!audio) return;
+    initWebAudioFilter(audio);
+    if (biquadFilter) {
+        if (enable) {
+            biquadFilter.gain.value = 9.0; // Boost high range by 9dB to make voices clearer and brighter
+        } else {
+            biquadFilter.gain.value = 0.0; // Flat
+        }
+    }
+}
+
+function toggleVoiceClarity() {
+    voiceClarityEnabled = !voiceClarityEnabled;
+    applyVoiceClarity(voiceClarityEnabled);
+    const btn = document.getElementById('voice-clarity-btn');
+    if (btn) {
+        btn.innerText = voiceClarityEnabled ? "✨ Clear Voice" : "🔊 Normal";
+        btn.style.borderColor = voiceClarityEnabled ? "var(--accent-green)" : "";
+        btn.style.color = voiceClarityEnabled ? "var(--accent-green)" : "";
     }
 }

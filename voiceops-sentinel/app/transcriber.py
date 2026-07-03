@@ -729,12 +729,10 @@ def transcribe(
     redacted_transcript = redactor.redact(original_transcript)
     result.redacted_transcript = redacted_transcript
 
-    # Mask the segments text
-    for seg in result.segments:
-        seg.text = redactor.redact(seg.text)
-        
-    # Also redact result.full_transcript to match tests that verify redact_pii is called on it
-    result.full_transcript = redacted_transcript
+    # In our implementation, we keep result.full_transcript and result.segments
+    # clear/unredacted so that the frontend toggle ("Show PII") works properly.
+    # The frontend applies the redaction dynamically.
+    result.full_transcript = original_transcript
 
     # 5. Insert call record into SQLite database
     insert_call(
@@ -748,7 +746,8 @@ def transcribe(
         wer_score=result.wer_score,
         action_items=result.action_items,
         flagged=result.flagged,
-        segments=result.segments
+        segments=result.segments,
+        asr_backend=result.asr_backend,
     )
 
     return result

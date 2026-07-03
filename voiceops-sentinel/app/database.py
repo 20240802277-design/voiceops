@@ -72,6 +72,9 @@ def init_db() -> None:
         if "tags" not in columns:
             cursor.execute("ALTER TABLE calls ADD COLUMN tags TEXT")
             logger.info("Added 'tags' column to calls table")
+        if "asr_backend" not in columns:
+            cursor.execute("ALTER TABLE calls ADD COLUMN asr_backend TEXT")
+            logger.info("Added 'asr_backend' column to calls table")
 
         conn.commit()
         logger.info(f"Database initialized successfully at {DB_PATH}")
@@ -100,6 +103,7 @@ def insert_call(
     summary_engine: str = "extractive",
     latency_report: dict | None = None,
     tags: list[str] | None = None,
+    asr_backend: str = "whisper",
 ) -> None:
     """Insert a new call analytics record."""
     conn = get_db_connection()
@@ -125,8 +129,8 @@ def insert_call(
             INSERT OR REPLACE INTO calls (
                 id, filename, duration, transcript, redacted_transcript,
                 sentiment, sentiment_score, wer_score, action_items, flagged, created_at, segments,
-                summary, summary_issue, summary_resolution, summary_follow_up, summary_engine, latency_report, tags
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                summary, summary_issue, summary_resolution, summary_follow_up, summary_engine, latency_report, tags, asr_backend
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 job_id,
@@ -148,6 +152,7 @@ def insert_call(
                 summary_engine,
                 json.dumps(latency_report) if latency_report else None,
                 json.dumps(tags or []),
+                asr_backend,
             ),
         )
         conn.commit()
@@ -269,6 +274,7 @@ def get_all_calls() -> list[dict]:
                 "summary_engine": row_dict.get("summary_engine") or "extractive",
                 "latency_report": latency_data,
                 "tags": tags_data,
+                "asr_backend": row_dict.get("asr_backend") or "whisper",
             }
             calls.append(call_dict)
         return calls
@@ -330,6 +336,7 @@ def get_call_by_id(job_id: str) -> dict | None:
                 "summary_engine": row_dict.get("summary_engine") or "extractive",
                 "latency_report": latency_data,
                 "tags": tags_data,
+                "asr_backend": row_dict.get("asr_backend") or "whisper",
             }
         return None
     except Exception as e:
@@ -364,7 +371,9 @@ def get_call_stats() -> dict:
         "negative_calls": 0,
         "neutral_calls": 0,
         "flagged_calls": 0,
+        "flagged_count": 0,
         "avg_duration": 0.0,
+        "backend_breakdown": {},
     }
     try:
         cursor = conn.cursor()
@@ -387,6 +396,7 @@ def get_call_stats() -> dict:
             stats["total_calls"] = row["total"]
             stats["avg_duration"] = round(row["avg_dur"], 2) if row["avg_dur"] else 0.0
             stats["flagged_calls"] = row["flagged_count"] or 0
+            stats["flagged_count"] = row["flagged_count"] or 0
             stats["positive_calls"] = row["pos_count"] or 0
             stats["negative_calls"] = row["neg_count"] or 0
             stats["neutral_calls"] = row["neu_count"] or 0
@@ -397,6 +407,14 @@ def get_call_stats() -> dict:
         if wer_row and wer_row["avg_wer"] is not None:
             stats["avg_wer"] = round(wer_row["avg_wer"], 4)
             
+        # Backend breakdown
+        cursor.execute("SELECT asr_backend, COUNT(*) as count FROM calls GROUP BY asr_backend")
+        breakdown = {}
+        for r in cursor.fetchall():
+            backend_name = r["asr_backend"] or "whisper"
+            breakdown[backend_name] = r["count"]
+        stats["backend_breakdown"] = breakdown
+
         return stats
     except Exception as e:
         logger.error(f"Failed to query stats: {e}")

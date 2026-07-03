@@ -113,6 +113,7 @@ def search_calls(
                 "summary_engine": row_dict.get("summary_engine") or "extractive",
                 "latency_report": latency_data,
                 "tags": tags_data,
+                "asr_backend": row_dict.get("asr_backend") or "whisper",
             }
             calls.append(call_dict)
         return calls

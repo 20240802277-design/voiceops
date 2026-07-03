@@ -36,3 +36,4 @@
 2026-06-30 21:31:38,697 | INFO     | root:86 | Logging initialised: level=20, file=logs/transcription_20260630.log
 2026-06-30 21:31:38,699 | INFO     | app.database:77 | Database initialized successfully at ./voiceops.db
 2026-06-30 21:31:38,699 | INFO     | app.main:116 | VoiceOps Sentinel starting up | ASR_BACKEND=whisper | MAX_FILE_SIZE=26214400 bytes
+2026-07-03 10:58:47,606 | INFO     | app.main:122 | VoiceOps Sentinel shutting down…

@@ -14,13 +14,19 @@ import {
   X,
   Activity,
   ChevronRight,
+  Home,
+  Radio,
+  ShieldCheck,
 } from 'lucide-react';
 import { useTheme } from '../../hooks/useTheme';
 import { cn } from '../../lib/utils';
 
 const navItems = [
-  { to: '/', icon: Upload, label: 'Upload', exact: true },
+  { to: '/', icon: Home, label: 'Home', exact: true },
+  { to: '/upload', icon: Upload, label: 'Upload' },
   { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
+  { to: '/live-feed', icon: Radio, label: 'Live Feed' },
+  { to: '/privacy-audit', icon: ShieldCheck, label: 'Privacy Audit' },
   { to: '/wer', icon: BarChart3, label: 'WER Report' },
 ];
 
@@ -49,17 +55,19 @@ function Sidebar({ onClose }: { onClose?: () => void }) {
     <div className="flex flex-col h-full">
       {/* Logo */}
       <div className="flex items-center gap-3 px-4 py-5 border-b border-surface-200 dark:border-surface-700">
-        <div className="w-8 h-8 rounded-lg bg-gradient-brand flex items-center justify-center shadow-glow-sm flex-shrink-0">
-          <Mic2 className="w-4 h-4 text-white" />
-        </div>
-        <div className="min-w-0">
-          <div className="font-bold text-sm text-surface-900 dark:text-white leading-tight">
-            VoiceOps
+        <NavLink to="/" className="flex items-center gap-3">
+          <div className="w-8 h-8 rounded-lg bg-gradient-brand flex items-center justify-center shadow-glow-sm flex-shrink-0">
+            <Mic2 className="w-4 h-4 text-white" />
           </div>
-          <div className="text-xs text-brand-600 dark:text-brand-400 font-medium">
-            Sentinel
+          <div className="min-w-0">
+            <div className="font-bold text-sm text-surface-900 dark:text-white leading-tight">
+              VoiceOps
+            </div>
+            <div className="text-xs text-brand-600 dark:text-brand-400 font-medium">
+              Sentinel
+            </div>
           </div>
-        </div>
+        </NavLink>
         {onClose && (
           <button
             onClick={onClose}
@@ -98,7 +106,7 @@ function Sidebar({ onClose }: { onClose?: () => void }) {
       {/* Footer */}
       <div className="px-3 py-4 border-t border-surface-200 dark:border-surface-700 space-y-2">
         <a
-          href="http://localhost:8000/docs"
+          href="http://localhost:9000/docs"
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs text-surface-500 hover:text-surface-900 dark:text-surface-500 dark:hover:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-800 transition-all"

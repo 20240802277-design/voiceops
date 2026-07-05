@@ -87,6 +87,9 @@ export default {
         'spin-slow':    'spin 3s linear infinite',
         'bounce-sm':    'bounceSm 1s infinite',
         'slide-in':     'slideIn 0.3s ease-out',
+        'float-slow':   'floatSlow 8s ease-in-out infinite',
+        'float-medium': 'floatMedium 6s ease-in-out infinite',
+        'float-fast':   'floatFast 4s ease-in-out infinite',
       },
       keyframes: {
         fadeIn: {
@@ -108,6 +111,18 @@ export default {
         slideIn: {
           '0%':   { opacity: '0', transform: 'translateX(-12px)' },
           '100%': { opacity: '1', transform: 'translateX(0)' },
+        },
+        floatSlow: {
+          '0%, 100%': { transform: 'translateY(0) scale(1)' },
+          '50%':      { transform: 'translateY(-20px) scale(1.05)' },
+        },
+        floatMedium: {
+          '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
+          '50%':      { transform: 'translate(15px, -15px) scale(0.95)' },
+        },
+        floatFast: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%':      { transform: 'translateY(-12px)' },
         },
       },
     },

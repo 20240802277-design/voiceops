@@ -15,13 +15,16 @@ import {
   Pause,
   Volume2,
   VolumeX,
+  ShieldOff,
+  Shield,
+  Sparkles,
 } from 'lucide-react';
 import { SegmentList } from '../components/Transcript/SegmentList';
 import { IntelligencePanel } from '../components/Transcript/IntelligencePanel';
 import { ExportButtons } from '../components/Transcript/ExportButtons';
 import { getLocalJob, getJobById, getAudioUrl } from '../lib/api';
 import { useAudioPlayer } from '../hooks/useAudioPlayer';
-import type { TranscriptionResult } from '../lib/types';
+import type { TranscriptionResult, TranscriptSegment } from '../lib/types';
 import { formatDuration, formatDate, formatWER, getWERStatus, cn } from '../lib/utils';
 
 // Fake waveform bar heights (visual only)
@@ -64,7 +67,7 @@ function LoadingSkeleton() {
   );
 }
 
-// Embedded audio player component using useAudioPlayer hook directly
+// Embedded audio player — owns the useAudioPlayer hook so it can expose seek
 function EmbeddedPlayer({
   src,
   onTimeUpdate,
@@ -74,9 +77,19 @@ function EmbeddedPlayer({
   onTimeUpdate: (t: number) => void;
   seekTimeRef: React.MutableRefObject<number | null>;
 }) {
-  const { isPlaying, currentTime, duration, volume, toggle, seek, setVolume } = useAudioPlayer(src);
+  const {
+    isPlaying,
+    currentTime,
+    duration,
+    volume,
+    isEnhanced,
+    toggle,
+    seek,
+    setVolume,
+    toggleEnhance,
+  } = useAudioPlayer(src);
 
-  // Consume external seek requests
+  // Consume external seek requests every render cycle
   useEffect(() => {
     if (seekTimeRef.current !== null) {
       seek(seekTimeRef.current);
@@ -92,9 +105,9 @@ function EmbeddedPlayer({
 
   return (
     <div className="card p-4 space-y-3">
-      {/* Waveform */}
+      {/* Waveform — click to seek */}
       <div
-        className="flex items-center gap-0.5 h-10 overflow-hidden cursor-pointer"
+        className="flex items-center gap-0.5 h-10 overflow-hidden cursor-pointer select-none"
         onClick={(e) => {
           if (!duration) return;
           const rect = e.currentTarget.getBoundingClientRect();
@@ -135,59 +148,132 @@ function EmbeddedPlayer({
         onChange={(e) => seek(parseFloat(e.target.value))}
         aria-label="Audio playback position"
         style={{
-          background: `linear-gradient(to right, #6366f1 ${pct}%, #e2e8f0 ${pct}%)`,
+          background: `linear-gradient(to right, #6366f1 ${pct}%, #334155 ${pct}%)`,
         }}
       />
 
       {/* Controls */}
-      <div className="flex items-center gap-3">
-        <button
-          id="audio-play-pause"
-          onClick={toggle}
-          disabled={!src}
-          className="w-9 h-9 rounded-full bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white flex items-center justify-center transition-all shadow-sm disabled:opacity-40"
-          aria-label={isPlaying ? 'Pause' : 'Play'}
-        >
-          {isPlaying ? (
-            <Pause className="w-4 h-4 fill-current" />
-          ) : (
-            <Play className="w-4 h-4 fill-current ml-0.5" />
-          )}
-        </button>
+      <div className="flex items-center justify-between gap-3 flex-wrap">
+        <div className="flex items-center gap-3">
+          <button
+            id="audio-play-pause"
+            onClick={toggle}
+            disabled={!src}
+            className="w-9 h-9 rounded-full bg-brand-600 hover:bg-brand-700 dark:bg-brand-50 dark:hover:bg-brand-600 text-white flex items-center justify-center transition-all shadow-sm disabled:opacity-40"
+            aria-label={isPlaying ? 'Pause' : 'Play'}
+          >
+            {isPlaying ? (
+              <Pause className="w-4 h-4 fill-current" />
+            ) : (
+              <Play className="w-4 h-4 fill-current ml-0.5" />
+            )}
+          </button>
 
-        <div className="font-mono text-xs text-surface-600 dark:text-surface-400 tabular-nums flex-1">
-          <span className="text-surface-900 dark:text-surface-100 font-medium">
-            {formatDuration(currentTime)}
-          </span>
-          <span className="mx-1 text-surface-300 dark:text-surface-600">/</span>
-          <span>{formatDuration(duration)}</span>
+          <div className="font-mono text-xs text-surface-600 dark:text-surface-400 tabular-nums">
+            <span className="text-surface-900 dark:text-surface-100 font-medium">
+              {formatDuration(currentTime)}
+            </span>
+            <span className="mx-1 text-surface-300 dark:text-surface-600">/</span>
+            <span>{formatDuration(duration)}</span>
+          </div>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-3 flex-wrap">
+          {/* Web Audio Speech Enhancer Toggle */}
           <button
-            onClick={() => setVolume(volume > 0 ? 0 : 1)}
-            className="p-1 rounded text-surface-400 hover:text-surface-700 dark:hover:text-surface-200 transition-colors"
-            aria-label={volume === 0 ? 'Unmute' : 'Mute'}
+            onClick={toggleEnhance}
+            className={cn(
+              'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all duration-300',
+              isEnhanced
+                ? 'bg-cyan-500/10 text-cyan-700 border-cyan-300 dark:bg-cyan-950/40 dark:text-cyan-300 dark:border-cyan-800 shadow-glow-sm'
+                : 'bg-surface-100 text-surface-600 border-surface-200 dark:bg-surface-800 dark:text-surface-400 dark:border-surface-700 hover:bg-surface-200 dark:hover:bg-surface-700',
+            )}
+            title="Boosts vocal range frequencies and cuts low-end background noise dynamically"
           >
-            {volume === 0 ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+            <Sparkles className={cn('w-3.5 h-3.5', isEnhanced && 'animate-pulse text-cyan-500 dark:text-cyan-400')} />
+            <span>{isEnhanced ? 'Voice Enhancer: ON' : 'Enhance Voice'}</span>
           </button>
-          <input
-            type="range"
-            min={0}
-            max={1}
-            step={0.05}
-            value={volume}
-            onChange={(e) => setVolume(parseFloat(e.target.value))}
-            className="audio-scrubber w-16"
-            aria-label="Volume"
-            style={{
-              background: `linear-gradient(to right, #6366f1 ${volume * 100}%, #e2e8f0 ${volume * 100}%)`,
-            }}
-          />
+
+          <div className="flex items-center gap-1.5">
+            <button
+              onClick={() => setVolume(volume > 0 ? 0 : 1)}
+              className="p-1 rounded text-surface-400 hover:text-surface-700 dark:hover:text-surface-200 transition-colors"
+              aria-label={volume === 0 ? 'Unmute' : 'Mute'}
+            >
+              {volume === 0 ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+            </button>
+            <input
+              type="range"
+              min={0}
+              max={1}
+              step={0.05}
+              value={volume}
+              onChange={(e) => setVolume(parseFloat(e.target.value))}
+              className="audio-scrubber w-16"
+              aria-label="Volume"
+              style={{
+                background: `linear-gradient(to right, #6366f1 ${volume * 100}%, #334155 ${volume * 100}%)`,
+              }}
+            />
+          </div>
         </div>
       </div>
     </div>
   );
+}
+
+/**
+ * Build a version of segments where the text is replaced with the
+ * redacted version extracted from the redacted_transcript string.
+ * 
+ * The backend PII-redacts `full_transcript` → `redacted_transcript` but
+ * does NOT provide per-segment redacted text. We apply a simple heuristic:
+ * replace known name tokens with [REDACTED NAME] placeholders by matching
+ * redacted spans found in the full transcript.
+ */
+function buildRedactedSegments(
+  segments: TranscriptSegment[],
+  fullTranscript: string,
+  redactedTranscript: string,
+): TranscriptSegment[] {
+  // Build a regex-replacement map from full → redacted diff
+  // Simple approach: find all [REDACTED ...] tokens in the redacted text
+  // and replace the corresponding words in each segment
+  if (!redactedTranscript || redactedTranscript === fullTranscript) return segments;
+
+  // Split both transcripts into word arrays and find which words are replaced
+  const fullWords = fullTranscript.split(/\s+/);
+  const redactedWords = redactedTranscript.split(/\s+/);
+
+  // Build a word-level replacement map: original word → redacted word
+  const replacements = new Map<string, string>();
+  const minLen = Math.min(fullWords.length, redactedWords.length);
+  for (let i = 0; i < minLen; i++) {
+    if (fullWords[i] !== redactedWords[i] && redactedWords[i].startsWith('[')) {
+      // Collect multi-word tokens like [REDACTED NAME]
+      let fullToken = fullWords[i];
+      let redactedToken = redactedWords[i];
+      // Extend if the redacted token isn't closed yet
+      let j = i + 1;
+      while (j < redactedWords.length && !redactedToken.endsWith(']')) {
+        redactedToken += ' ' + redactedWords[j];
+        j++;
+      }
+      replacements.set(fullToken.toLowerCase().replace(/[^a-z]/g, ''), redactedToken);
+    }
+  }
+
+  if (replacements.size === 0) return segments;
+
+  return segments.map((seg) => {
+    let text = seg.text;
+    replacements.forEach((redacted, original) => {
+      // Replace case-insensitively, preserving punctuation context
+      const re = new RegExp(`\\b${original}\\b`, 'gi');
+      text = text.replace(re, redacted);
+    });
+    return { ...seg, text };
+  });
 }
 
 export function ResultPage() {
@@ -196,10 +282,11 @@ export function ResultPage() {
   const [result, setResult] = useState<TranscriptionResult | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  // false = show FULL (unredacted), true = show REDACTED (PII masked)
   const [showRedacted, setShowRedacted] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
 
-  // Ref-based seek: parent writes a value, child reads and consumes it on each render
+  // Ref-based seek: parent writes, EmbeddedPlayer reads + consumes each render
   const seekTimeRef = useRef<number | null>(null);
 
   const audioSrc = jobId ? getAudioUrl(jobId) : null;
@@ -230,7 +317,7 @@ export function ResultPage() {
 
   const handleSeek = useCallback((time: number) => {
     seekTimeRef.current = time;
-    setCurrentTime(time); // Optimistic update for segment highlight
+    setCurrentTime(time);
   }, []);
 
   const handleTimeUpdate = useCallback((t: number) => {
@@ -255,9 +342,18 @@ export function ResultPage() {
     );
   }
 
+  // ── Transcript text ───────────────────────────────────────────────────────
+  // showRedacted=false → show full unredacted transcript
+  // showRedacted=true  → show PII-redacted transcript
+  const hasRedacted = !!(result.redacted_transcript && result.redacted_transcript !== result.full_transcript);
   const transcriptToShow = showRedacted
-    ? result.redacted_transcript || result.full_transcript
+    ? (result.redacted_transcript || result.full_transcript)
     : result.full_transcript;
+
+  // Build redacted segments on the fly (backend only returns full-text segments)
+  const segmentsToShow = showRedacted && hasRedacted
+    ? buildRedactedSegments(result.segments, result.full_transcript, result.redacted_transcript)
+    : result.segments;
 
   return (
     <div className="space-y-6 animate-fade-in-up">
@@ -293,7 +389,7 @@ export function ResultPage() {
         <ExportButtons result={result} />
       </div>
 
-      {/* Audio player — directly uses hook in embedded component */}
+      {/* Audio player */}
       <EmbeddedPlayer
         src={audioSrc}
         onTimeUpdate={handleTimeUpdate}
@@ -304,36 +400,58 @@ export function ResultPage() {
       <div className="grid grid-cols-1 xl:grid-cols-5 gap-5">
         {/* Transcript panel */}
         <div className="xl:col-span-3 card p-5 space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-surface-900 dark:text-surface-100">
-              Transcript
-            </h2>
-            <button
-              id="toggle-redacted"
-              onClick={() => setShowRedacted(!showRedacted)}
-              className={cn(
-                'flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg border transition-all',
-                showRedacted
-                  ? 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-800'
-                  : 'bg-surface-100 text-surface-600 border-surface-200 dark:bg-surface-800 dark:text-surface-300 dark:border-surface-700',
-              )}
-              aria-pressed={showRedacted}
-            >
-              {showRedacted ? (
-                <>
-                  <EyeOff className="w-3.5 h-3.5" />
-                  Redacted View
-                </>
-              ) : (
-                <>
-                  <Eye className="w-3.5 h-3.5" />
-                  Full Transcript
-                </>
-              )}
-            </button>
+
+          {/* Header row with toggle */}
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <h2 className="text-sm font-semibold text-surface-900 dark:text-surface-100">
+                Transcript
+              </h2>
+              {/* Current mode pill */}
+              <span
+                className={cn(
+                  'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border',
+                  showRedacted
+                    ? 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-800'
+                    : 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300 dark:border-emerald-800',
+                )}
+              >
+                {showRedacted
+                  ? <><Shield className="w-2.5 h-2.5" aria-hidden /> PII Redacted</>
+                  : <><ShieldOff className="w-2.5 h-2.5" aria-hidden /> Full (Unredacted)</>}
+              </span>
+            </div>
+
+            {/* Toggle button — label tells you what will happen next */}
+            {hasRedacted && (
+              <button
+                id="toggle-redacted"
+                onClick={() => setShowRedacted((v) => !v)}
+                className={cn(
+                  'flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg border transition-all',
+                  showRedacted
+                    ? 'bg-surface-100 text-surface-600 border-surface-200 dark:bg-surface-800 dark:text-surface-300 dark:border-surface-700 hover:bg-surface-200 dark:hover:bg-surface-700'
+                    : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-800 hover:bg-amber-100 dark:hover:bg-amber-900/50',
+                )}
+                aria-pressed={showRedacted}
+                aria-label={showRedacted ? 'Switch to full unredacted transcript' : 'Switch to PII-redacted transcript'}
+              >
+                {showRedacted ? (
+                  <><Eye className="w-3.5 h-3.5" /> Show Full</>
+                ) : (
+                  <><EyeOff className="w-3.5 h-3.5" /> Show Redacted</>
+                )}
+              </button>
+            )}
+
+            {!hasRedacted && (
+              <span className="text-xs text-surface-400 dark:text-surface-500 italic">
+                No PII detected
+              </span>
+            )}
           </div>
 
-          {/* Full text */}
+          {/* Full transcript text box */}
           <div className="p-3 rounded-lg bg-surface-50 dark:bg-surface-900/50 border border-surface-100 dark:border-surface-700 max-h-36 overflow-y-auto">
             <p className="text-xs text-surface-700 dark:text-surface-300 leading-relaxed whitespace-pre-wrap font-mono">
               {transcriptToShow || 'No transcript text available.'}
@@ -364,7 +482,7 @@ export function ResultPage() {
               )}
             </div>
             <SegmentList
-              segments={result.segments}
+              segments={segmentsToShow}
               currentTime={currentTime}
               onSeek={handleSeek}
               showConfidence

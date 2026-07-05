@@ -10,7 +10,7 @@ import type {
 } from './types';
 import { API_ERROR_MESSAGES } from './types';
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '';
+const BASE_URL = (import.meta.env.VITE_API_BASE_URL as string) ?? 'http://localhost:9000';
 
 // ── Error handling ────────────────────────────────────────────────────────────
 

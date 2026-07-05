@@ -8,19 +8,19 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/transcribe': {
-        target: process.env.VITE_API_BASE_URL || 'http://localhost:8000',
+        target: 'http://localhost:9000',
         changeOrigin: true,
       },
       '/health': {
-        target: process.env.VITE_API_BASE_URL || 'http://localhost:8000',
+        target: 'http://localhost:9000',
         changeOrigin: true,
       },
       '/calls': {
-        target: process.env.VITE_API_BASE_URL || 'http://localhost:8000',
+        target: 'http://localhost:9000',
         changeOrigin: true,
       },
       '/stats': {
-        target: process.env.VITE_API_BASE_URL || 'http://localhost:8000',
+        target: 'http://localhost:9000',
         changeOrigin: true,
       },
     },

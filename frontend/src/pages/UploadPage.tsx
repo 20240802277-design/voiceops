@@ -75,7 +75,6 @@ export function UploadPage() {
           <DropZone
             onFile={handleFile}
             disabled={isUploading}
-            error={state.status === 'error' ? state.error : null}
           />
         </div>
 

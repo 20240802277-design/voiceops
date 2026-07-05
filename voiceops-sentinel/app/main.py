@@ -633,3 +633,28 @@ async def get_call_audio(job_id: str) -> FileResponse:
         )
     return FileResponse(str(persistent_wav), media_type="audio/wav")
 
+
+from fastapi.responses import StreamingResponse
+
+@app.get(
+    "/privacy-audit/run",
+    summary="Run automated privacy audit check on PII Redactor",
+    tags=["Privacy"],
+)
+async def run_privacy_audit():
+    """Execute compliance audit testing against names, emails, phones, and credit card patterns."""
+    from app.privacy_audit import PrivacyAuditor
+    auditor = PrivacyAuditor()
+    return auditor.run_compliance_audit()
+
+
+@app.get(
+    "/live-feed/stream",
+    summary="Stream simulated customer support call feed (SSE)",
+    tags=["Live Feed"],
+)
+async def live_feed_stream():
+    """Generates Server-Sent Events (SSE) representing a real-time call transcription and analysis pipeline."""
+    from app.live_simulator import generate_live_call_stream
+    return StreamingResponse(generate_live_call_stream(), media_type="text/event-stream")
+

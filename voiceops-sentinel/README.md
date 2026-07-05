@@ -95,6 +95,13 @@ Audio File (mp3/wav/flac)
    - Expanded filters drawer on the dashboard for deep search queries.
    - Variable playback speed controls (`0.5x` up to `2.0x`) matching call listener requirements.
    - Gorgeous premium Light/Dark theme toggle with dynamic Chart.js color adaptation.
+4. **Week 3: Diarization & Presidio/SpaCy Integration**:
+   - Automated speaker mapping utilizing the `DiarizationService` (supporting Pyannote Hugging Face pipeline, Deepgram speaker indexing, or turn-taking conversational heuristics).
+   - Core compliance scrub via Microsoft Presidio + SpaCy NLP pipeline to redact names, credit cards, emails, and phone sequences.
+   - Automated **Privacy Compliance Audit** dashboard running leak-detection inspections against mock sensitive transcripts.
+5. **Week 4: Real-time Live Feed Simulation**:
+   - Live streaming endpoint `/live-feed/stream` utilizing Server-Sent Events (SSE).
+   - Real-time animated **Live Feed** interface tracking dialogue, running sentiment speedometer shifts, and live extracted compliance alerts.
 
 ---
 
@@ -208,6 +215,12 @@ Adds a unique tag to the specified call record.
 
 ### 8. `DELETE /calls/{job_id}/tags/{tag}`
 Removes a tag from the specified call record.
+
+### 9. `GET /privacy-audit/run`
+Runs automated privacy compliance checking against Names, Emails, Phone Numbers, and Credit Cards, returning audit status and accuracy scoring.
+
+### 10. `GET /live-feed/stream`
+Exposes Server-Sent Events (SSE) streaming channel to deliver simulated live support call chunks, updating text, speaker tags, running sentiment analysis, and compliance flag lists dynamically.
 
 ---
 

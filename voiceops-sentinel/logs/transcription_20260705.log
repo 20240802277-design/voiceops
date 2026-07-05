@@ -1,0 +1,106 @@
+2026-07-05 10:03:08,769 | INFO     | root:86 | Logging initialised: level=20, file=logs/transcription_20260705.log
+2026-07-05 10:03:08,784 | INFO     | app.database:80 | Database initialized successfully at ./voiceops.db
+2026-07-05 10:03:08,785 | INFO     | app.main:116 | VoiceOps Sentinel starting up | ASR_BACKEND=whisper | MAX_FILE_SIZE=26214400 bytes
+2026-07-05 10:03:23,836 | INFO     | app.main:122 | VoiceOps Sentinel shutting down…
+2026-07-05 10:03:24,405 | INFO     | root:86 | Logging initialised: level=20, file=logs/transcription_20260705.log
+2026-07-05 10:03:24,408 | INFO     | app.database:80 | Database initialized successfully at ./voiceops.db
+2026-07-05 10:03:24,409 | INFO     | app.main:116 | VoiceOps Sentinel starting up | ASR_BACKEND=whisper | MAX_FILE_SIZE=26214400 bytes
+2026-07-05 10:03:31,782 | INFO     | app.main:122 | VoiceOps Sentinel shutting down…
+2026-07-05 10:03:32,532 | INFO     | root:86 | Logging initialised: level=20, file=logs/transcription_20260705.log
+2026-07-05 10:03:32,536 | INFO     | app.database:80 | Database initialized successfully at ./voiceops.db
+2026-07-05 10:03:32,536 | INFO     | app.main:116 | VoiceOps Sentinel starting up | ASR_BACKEND=whisper | MAX_FILE_SIZE=26214400 bytes
+2026-07-05 10:03:40,230 | INFO     | app.main:122 | VoiceOps Sentinel shutting down…
+2026-07-05 10:03:40,750 | INFO     | root:86 | Logging initialised: level=20, file=logs/transcription_20260705.log
+2026-07-05 10:03:40,753 | INFO     | app.database:80 | Database initialized successfully at ./voiceops.db
+2026-07-05 10:03:40,753 | INFO     | app.main:116 | VoiceOps Sentinel starting up | ASR_BACKEND=whisper | MAX_FILE_SIZE=26214400 bytes
+2026-07-05 10:03:49,353 | INFO     | app.main:122 | VoiceOps Sentinel shutting down…
+2026-07-05 10:03:49,793 | INFO     | root:86 | Logging initialised: level=20, file=logs/transcription_20260705.log
+2026-07-05 10:03:49,796 | INFO     | app.database:80 | Database initialized successfully at ./voiceops.db
+2026-07-05 10:03:49,796 | INFO     | app.main:116 | VoiceOps Sentinel starting up | ASR_BACKEND=whisper | MAX_FILE_SIZE=26214400 bytes
+2026-07-05 10:07:30,214 | INFO     | presidio-analyzer:40 | Using device of type: cpu
+2026-07-05 10:07:30,666 | INFO     | presidio-analyzer:110 | Created NLP engine: spacy. Loaded models: ['en']
+2026-07-05 10:07:30,666 | INFO     | presidio-analyzer:79 | registry not provided, creating default.
+2026-07-05 10:07:30,677 | INFO     | presidio-analyzer:60 | Loaded recognizer: CreditCardRecognizer
+2026-07-05 10:07:30,677 | INFO     | presidio-analyzer:60 | Loaded recognizer: CreditCardRecognizer
+2026-07-05 10:07:30,677 | INFO     | presidio-analyzer:60 | Loaded recognizer: CreditCardRecognizer
+2026-07-05 10:07:30,677 | INFO     | presidio-analyzer:60 | Loaded recognizer: CreditCardRecognizer
+2026-07-05 10:07:30,677 | INFO     | presidio-analyzer:60 | Loaded recognizer: UsBankRecognizer
+2026-07-05 10:07:30,677 | INFO     | presidio-analyzer:60 | Loaded recognizer: UsLicenseRecognizer
+2026-07-05 10:07:30,678 | INFO     | presidio-analyzer:60 | Loaded recognizer: UsItinRecognizer
+2026-07-05 10:07:30,678 | INFO     | presidio-analyzer:60 | Loaded recognizer: UsPassportRecognizer
+2026-07-05 10:07:30,678 | INFO     | presidio-analyzer:60 | Loaded recognizer: UsSsnRecognizer
+2026-07-05 10:07:30,678 | INFO     | presidio-analyzer:60 | Loaded recognizer: NhsRecognizer
+2026-07-05 10:07:30,678 | INFO     | presidio-analyzer:60 | Loaded recognizer: EsNifRecognizer
+2026-07-05 10:07:30,678 | INFO     | presidio-analyzer:60 | Loaded recognizer: EsNieRecognizer
+2026-07-05 10:07:30,678 | INFO     | presidio-analyzer:60 | Loaded recognizer: ItDriverLicenseRecognizer
+2026-07-05 10:07:30,678 | INFO     | presidio-analyzer:60 | Loaded recognizer: ItFiscalCodeRecognizer
+2026-07-05 10:07:30,678 | INFO     | presidio-analyzer:60 | Loaded recognizer: ItVatCodeRecognizer
+2026-07-05 10:07:30,678 | INFO     | presidio-analyzer:60 | Loaded recognizer: ItIdentityCardRecognizer
+2026-07-05 10:07:30,678 | INFO     | presidio-analyzer:60 | Loaded recognizer: ItPassportRecognizer
+2026-07-05 10:07:30,678 | INFO     | presidio-analyzer:60 | Loaded recognizer: PlPeselRecognizer
+2026-07-05 10:07:30,679 | INFO     | presidio-analyzer:60 | Loaded recognizer: CryptoRecognizer
+2026-07-05 10:07:30,679 | INFO     | presidio-analyzer:60 | Loaded recognizer: DateRecognizer
+2026-07-05 10:07:30,679 | INFO     | presidio-analyzer:60 | Loaded recognizer: EmailRecognizer
+2026-07-05 10:07:30,679 | INFO     | presidio-analyzer:60 | Loaded recognizer: IbanRecognizer
+2026-07-05 10:07:30,679 | INFO     | presidio-analyzer:60 | Loaded recognizer: IpRecognizer
+2026-07-05 10:07:30,680 | INFO     | presidio-analyzer:60 | Loaded recognizer: MedicalLicenseRecognizer
+2026-07-05 10:07:30,680 | INFO     | presidio-analyzer:60 | Loaded recognizer: MacAddressRecognizer
+2026-07-05 10:07:30,680 | INFO     | presidio-analyzer:60 | Loaded recognizer: PhoneRecognizer
+2026-07-05 10:07:30,680 | INFO     | presidio-analyzer:60 | Loaded recognizer: UrlRecognizer
+2026-07-05 10:07:30,680 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - CreditCardRecognizer supported languages: es, registry supported languages: en
+2026-07-05 10:07:30,680 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - CreditCardRecognizer supported languages: it, registry supported languages: en
+2026-07-05 10:07:30,680 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - CreditCardRecognizer supported languages: pl, registry supported languages: en
+2026-07-05 10:07:30,680 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - EsNifRecognizer supported languages: es, registry supported languages: en
+2026-07-05 10:07:30,680 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - EsNieRecognizer supported languages: es, registry supported languages: en
+2026-07-05 10:07:30,680 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - ItDriverLicenseRecognizer supported languages: it, registry supported languages: en
+2026-07-05 10:07:30,680 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - ItFiscalCodeRecognizer supported languages: it, registry supported languages: en
+2026-07-05 10:07:30,680 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - ItVatCodeRecognizer supported languages: it, registry supported languages: en
+2026-07-05 10:07:30,680 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - ItIdentityCardRecognizer supported languages: it, registry supported languages: en
+2026-07-05 10:07:30,680 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - ItPassportRecognizer supported languages: it, registry supported languages: en
+2026-07-05 10:07:30,681 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - PlPeselRecognizer supported languages: pl, registry supported languages: en
+2026-07-05 10:07:30,681 | INFO     | presidio-analyzer:60 | Loaded recognizer: SpacyRecognizer
+2026-07-05 10:07:30,681 | INFO     | app.pii_redactor:44 | Presidio Analyzer/Anonymizer engines initialized successfully using en_core_web_sm.
+2026-07-05 10:07:30,736 | WARNING  | presidio-analyzer:272 | Entity CARDINAL is not mapped to a Presidio entity, but keeping anyway. Add to `NerModelConfiguration.labels_to_ignore` to remove.
+2026-07-05 10:09:14,215 | INFO     | presidio-analyzer:110 | Created NLP engine: spacy. Loaded models: ['en']
+2026-07-05 10:09:14,215 | INFO     | presidio-analyzer:79 | registry not provided, creating default.
+2026-07-05 10:09:14,225 | INFO     | presidio-analyzer:60 | Loaded recognizer: CreditCardRecognizer
+2026-07-05 10:09:14,225 | INFO     | presidio-analyzer:60 | Loaded recognizer: CreditCardRecognizer
+2026-07-05 10:09:14,225 | INFO     | presidio-analyzer:60 | Loaded recognizer: CreditCardRecognizer
+2026-07-05 10:09:14,225 | INFO     | presidio-analyzer:60 | Loaded recognizer: CreditCardRecognizer
+2026-07-05 10:09:14,225 | INFO     | presidio-analyzer:60 | Loaded recognizer: UsBankRecognizer
+2026-07-05 10:09:14,225 | INFO     | presidio-analyzer:60 | Loaded recognizer: UsLicenseRecognizer
+2026-07-05 10:09:14,225 | INFO     | presidio-analyzer:60 | Loaded recognizer: UsItinRecognizer
+2026-07-05 10:09:14,225 | INFO     | presidio-analyzer:60 | Loaded recognizer: UsPassportRecognizer
+2026-07-05 10:09:14,225 | INFO     | presidio-analyzer:60 | Loaded recognizer: UsSsnRecognizer
+2026-07-05 10:09:14,225 | INFO     | presidio-analyzer:60 | Loaded recognizer: NhsRecognizer
+2026-07-05 10:09:14,225 | INFO     | presidio-analyzer:60 | Loaded recognizer: EsNifRecognizer
+2026-07-05 10:09:14,225 | INFO     | presidio-analyzer:60 | Loaded recognizer: EsNieRecognizer
+2026-07-05 10:09:14,225 | INFO     | presidio-analyzer:60 | Loaded recognizer: ItDriverLicenseRecognizer
+2026-07-05 10:09:14,226 | INFO     | presidio-analyzer:60 | Loaded recognizer: ItFiscalCodeRecognizer
+2026-07-05 10:09:14,226 | INFO     | presidio-analyzer:60 | Loaded recognizer: ItVatCodeRecognizer
+2026-07-05 10:09:14,226 | INFO     | presidio-analyzer:60 | Loaded recognizer: ItIdentityCardRecognizer
+2026-07-05 10:09:14,226 | INFO     | presidio-analyzer:60 | Loaded recognizer: ItPassportRecognizer
+2026-07-05 10:09:14,226 | INFO     | presidio-analyzer:60 | Loaded recognizer: PlPeselRecognizer
+2026-07-05 10:09:14,226 | INFO     | presidio-analyzer:60 | Loaded recognizer: CryptoRecognizer
+2026-07-05 10:09:14,226 | INFO     | presidio-analyzer:60 | Loaded recognizer: DateRecognizer
+2026-07-05 10:09:14,226 | INFO     | presidio-analyzer:60 | Loaded recognizer: EmailRecognizer
+2026-07-05 10:09:14,226 | INFO     | presidio-analyzer:60 | Loaded recognizer: IbanRecognizer
+2026-07-05 10:09:14,226 | INFO     | presidio-analyzer:60 | Loaded recognizer: IpRecognizer
+2026-07-05 10:09:14,226 | INFO     | presidio-analyzer:60 | Loaded recognizer: MedicalLicenseRecognizer
+2026-07-05 10:09:14,226 | INFO     | presidio-analyzer:60 | Loaded recognizer: MacAddressRecognizer
+2026-07-05 10:09:14,226 | INFO     | presidio-analyzer:60 | Loaded recognizer: PhoneRecognizer
+2026-07-05 10:09:14,226 | INFO     | presidio-analyzer:60 | Loaded recognizer: UrlRecognizer
+2026-07-05 10:09:14,227 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - CreditCardRecognizer supported languages: es, registry supported languages: en
+2026-07-05 10:09:14,227 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - CreditCardRecognizer supported languages: it, registry supported languages: en
+2026-07-05 10:09:14,227 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - CreditCardRecognizer supported languages: pl, registry supported languages: en
+2026-07-05 10:09:14,227 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - EsNifRecognizer supported languages: es, registry supported languages: en
+2026-07-05 10:09:14,227 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - EsNieRecognizer supported languages: es, registry supported languages: en
+2026-07-05 10:09:14,227 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - ItDriverLicenseRecognizer supported languages: it, registry supported languages: en
+2026-07-05 10:09:14,227 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - ItFiscalCodeRecognizer supported languages: it, registry supported languages: en
+2026-07-05 10:09:14,227 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - ItVatCodeRecognizer supported languages: it, registry supported languages: en
+2026-07-05 10:09:14,227 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - ItIdentityCardRecognizer supported languages: it, registry supported languages: en
+2026-07-05 10:09:14,227 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - ItPassportRecognizer supported languages: it, registry supported languages: en
+2026-07-05 10:09:14,227 | WARNING  | presidio-analyzer:168 | Recognizer not added to registry because language is not supported by registry - PlPeselRecognizer supported languages: pl, registry supported languages: en
+2026-07-05 10:09:14,227 | INFO     | presidio-analyzer:60 | Loaded recognizer: SpacyRecognizer
+2026-07-05 10:09:14,227 | INFO     | app.pii_redactor:44 | Presidio Analyzer/Anonymizer engines initialized successfully using en_core_web_sm.
+2026-07-05 10:09:14,246 | WARNING  | presidio-analyzer:272 | Entity CARDINAL is not mapped to a Presidio entity, but keeping anyway. Add to `NerModelConfiguration.labels_to_ignore` to remove.

@@ -686,15 +686,16 @@ def transcribe(
     result.action_items = action_extractor.extract(result.full_transcript)
 
     # 2. Map Speaker turns & Perform Sentiment Analysis on segments
+    from app.diarization import DiarizationService
+    diarizer = DiarizationService()
+    result.segments = diarizer.diarize_segments(result.segments, str(audio_path))
+
     agent_segs = []
     customer_segs = []
     seg_dicts = []
     
     for seg in result.segments:
-        # Heuristic: First speaker (e.g. A) is Agent, B is Customer
-        spk = seg.speaker or "Speaker A"
-        mapped_spk = "Agent" if "a" in spk.lower() else "Customer"
-        seg.speaker = mapped_spk
+        mapped_spk = seg.speaker or "Agent"
         
         # Collect for sentiment analysis
         lbl, score = sentiment_analyzer.analyze_text(seg.text)

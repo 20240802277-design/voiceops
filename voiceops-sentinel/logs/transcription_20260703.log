@@ -147,3 +147,4 @@
 2026-07-03 11:03:31,659 | INFO     | app.database:201 | Updated intelligence fields for call: 944f086e-2d1f-4e59-aeac-6582f6496e4f
 2026-07-03 11:03:31,682 | INFO     | app.main:482 | Saved persistent audio for streaming: /Users/sharma/voicetech/voiceops-sentinel/data/audio/944f086e-2d1f-4e59-aeac-6582f6496e4f.wav
 2026-07-03 11:03:31,682 | INFO     | app.main:484 | Transcription complete: job_id=944f086e-2d1f-4e59-aeac-6582f6496e4f, segments=4, duration=1491.77s, wer=N/A
+2026-07-05 10:03:07,851 | INFO     | app.main:122 | VoiceOps Sentinel shutting down…

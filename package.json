@@ -1,19 +1,33 @@
 {
-  "name": "voiceops-sentinel-workspace",
+  "name": "voiceops-sentinel-frontend",
+  "private": true,
   "version": "1.0.0",
-  "description": "VoiceOps Sentinel Call Intelligence System - Workspace Root",
-  "main": "index.js",
+  "type": "module",
   "scripts": {
-    "start": "voiceops-sentinel/.venv/bin/uvicorn app.main:app --app-dir voiceops-sentinel --host 0.0.0.0 --port 9000",
-    "dev": "voiceops-sentinel/.venv/bin/uvicorn app.main:app --app-dir voiceops-sentinel --host 0.0.0.0 --port 9000 --reload",
-    "test": "cd voiceops-sentinel && source .venv/bin/activate && pytest"
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0"
   },
-  "keywords": [
-    "voiceops",
-    "sentinel",
-    "asr",
-    "whisper"
-  ],
-  "author": "VoiceOps Sentinel Team",
-  "license": "MIT"
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.1",
+    "recharts": "^2.12.7",
+    "lucide-react": "^0.441.0",
+    "date-fns": "^3.6.0",
+    "clsx": "^2.1.1",
+    "jspdf": "^2.5.2",
+    "jspdf-autotable": "^3.8.3"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.45",
+    "tailwindcss": "^3.4.11",
+    "typescript": "^5.5.3",
+    "vite": "^5.4.3"
+  }
 }

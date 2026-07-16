@@ -15,6 +15,8 @@ import {
   Activity,
   ChevronRight,
   Home,
+  Radio,
+  ShieldCheck,
 } from 'lucide-react';
 import { useTheme } from '../../hooks/useTheme';
 import { cn } from '../../lib/utils';
@@ -23,6 +25,8 @@ const navItems = [
   { to: '/', icon: Home, label: 'Home', exact: true },
   { to: '/upload', icon: Upload, label: 'Upload' },
   { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
+  { to: '/live-feed', icon: Radio, label: 'Live Feed' },
+  { to: '/privacy-audit', icon: ShieldCheck, label: 'Privacy Audit' },
   { to: '/wer', icon: BarChart3, label: 'WER Report' },
 ];
 

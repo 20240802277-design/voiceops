@@ -17,6 +17,19 @@ import {
   XCircle,
   ExternalLink,
 } from 'lucide-react';
+import {
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
+  Tooltip as RechartsTooltip,
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Legend,
+} from 'recharts';
 import { getJobs, getStats, deleteJob, getLocalHistory } from '../lib/api';
 import type { HistoryJob, CallStats } from '../lib/types';
 import { formatDuration, formatDate, formatWER, getWERStatus, cn } from '../lib/utils';
@@ -134,6 +147,7 @@ export function DashboardPage() {
   const [sortKey, setSortKey] = useState<SortKey>('processed_at');
   const [sortDir, setSortDir] = useState<SortDir>('desc');
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [showAnalytics, setShowAnalytics] = useState(true);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -204,6 +218,46 @@ export function DashboardPage() {
       return sortDir === 'asc' ? cmp : -cmp;
     });
 
+  // Calculate sentiment distribution dynamically
+  const sentimentCounts = displayJobs.reduce((acc, job) => {
+    const s = (job.sentiment || 'Neutral').toLowerCase();
+    if (s === 'positive') acc.positive += 1;
+    else if (s === 'negative') acc.negative += 1;
+    else acc.neutral += 1;
+    return acc;
+  }, { positive: 0, neutral: 0, negative: 0 });
+
+  const sentimentData = [
+    { name: 'Positive', value: sentimentCounts.positive, color: '#10b981' },
+    { name: 'Neutral', value: sentimentCounts.neutral, color: '#f59e0b' },
+    { name: 'Negative', value: sentimentCounts.negative, color: '#ef4444' },
+  ].filter((d) => d.value > 0);
+
+  // Calculate timeline trends aggregated by local date string
+  const dateMap = displayJobs.reduce((acc, job) => {
+    const dateStr = new Date(job.processed_at).toLocaleDateString(undefined, {
+      month: 'short',
+      day: 'numeric',
+    });
+    if (!acc[dateStr]) {
+      acc[dateStr] = { date: dateStr, count: 0, totalWER: 0, werCount: 0 };
+    }
+    acc[dateStr].count += 1;
+    if (job.wer_score !== null) {
+      acc[dateStr].totalWER += job.wer_score;
+      acc[dateStr].werCount += 1;
+    }
+    return acc;
+  }, {} as Record<string, { date: string; count: number; totalWER: number; werCount: number }>);
+
+  const trendData = Object.values(dateMap)
+    .reverse()
+    .map((d) => ({
+      date: d.date,
+      'Call Volume': d.count,
+      'Avg WER (%)': d.werCount > 0 ? parseFloat(( (d.totalWER / d.werCount) * 100 ).toFixed(1)) : 0,
+    }));
+
   return (
     <div className="space-y-6 animate-fade-in-up">
       {/* Header */}
@@ -253,6 +307,125 @@ export function DashboardPage() {
             icon={AlertTriangle}
             color="bg-amber-500"
           />
+        </div>
+      )}
+
+      {/* Analytics Section */}
+      {displayJobs.length > 0 && (
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xs font-bold text-surface-400 dark:text-surface-500 uppercase tracking-wider">
+              Operational & Call Sentiment Insights
+            </h2>
+            <button
+              onClick={() => setShowAnalytics(!showAnalytics)}
+              className="text-xs text-brand-600 dark:text-brand-400 font-semibold hover:underline"
+            >
+              {showAnalytics ? 'Hide Analytics' : 'Show Analytics'}
+            </button>
+          </div>
+
+          {showAnalytics && (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 animate-fade-in">
+              {/* Sentiment Distribution */}
+              <div className="card p-5 space-y-4">
+                <div>
+                  <h3 className="text-sm font-bold text-surface-900 dark:text-white">Call Sentiment Distribution</h3>
+                  <p className="text-xs text-surface-500 dark:text-surface-400 mt-0.5">Scored by AI Sentiment model</p>
+                </div>
+                {sentimentData.length === 0 ? (
+                  <div className="h-[200px] flex items-center justify-center text-xs text-surface-400 dark:text-surface-500">
+                    No sentiment data available.
+                  </div>
+                ) : (
+                  <div className="flex flex-col sm:flex-row items-center justify-between gap-4 h-[200px]">
+                    <div className="w-full sm:w-1/2 h-full">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <PieChart>
+                          <Pie
+                            data={sentimentData}
+                            cx="50%"
+                            cy="50%"
+                            innerRadius={50}
+                            outerRadius={70}
+                            paddingAngle={3}
+                            dataKey="value"
+                          >
+                            {sentimentData.map((entry, index) => (
+                              <Cell key={`cell-${index}`} fill={entry.color} />
+                            ))}
+                          </Pie>
+                          <RechartsTooltip 
+                            contentStyle={{ 
+                              background: '#1f2937', 
+                              border: 'none', 
+                              borderRadius: '8px', 
+                              fontSize: '11px',
+                              color: '#fff' 
+                            }} 
+                          />
+                        </PieChart>
+                      </ResponsiveContainer>
+                    </div>
+                    {/* Custom Legend */}
+                    <div className="w-full sm:w-1/2 space-y-2">
+                      {sentimentData.map((item, idx) => (
+                        <div key={idx} className="flex items-center justify-between text-xs">
+                          <div className="flex items-center gap-2 text-surface-600 dark:text-surface-300">
+                            <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.color }} />
+                            <span>{item.name}</span>
+                          </div>
+                          <span className="font-mono font-bold text-surface-900 dark:text-white">
+                            {item.value} call{item.value > 1 ? 's' : ''} ({((item.value / displayJobs.length) * 100).toFixed(0)}%)
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Operational Trends */}
+              <div className="card p-5 space-y-4">
+                <div>
+                  <h3 className="text-sm font-bold text-surface-900 dark:text-white">Operational Quality & Volume</h3>
+                  <p className="text-xs text-surface-500 dark:text-surface-400 mt-0.5">Tracking volume and transcription accuracy</p>
+                </div>
+                {trendData.length === 0 ? (
+                  <div className="h-[200px] flex items-center justify-center text-xs text-surface-400 dark:text-surface-500">
+                    No historical data points yet.
+                  </div>
+                ) : (
+                  <div className="h-[200px]">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <AreaChart data={trendData}>
+                        <defs>
+                          <linearGradient id="colorVolume" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%" stopColor="#6366f1" stopOpacity={0.3}/>
+                            <stop offset="95%" stopColor="#6366f1" stopOpacity={0}/>
+                          </linearGradient>
+                        </defs>
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#374151" opacity={0.2} />
+                        <XAxis dataKey="date" stroke="#9ca3af" fontSize={10} tickLine={false} />
+                        <YAxis stroke="#9ca3af" fontSize={10} tickLine={false} />
+                        <RechartsTooltip 
+                          contentStyle={{ 
+                            background: '#1f2937', 
+                            border: 'none', 
+                            borderRadius: '8px', 
+                            fontSize: '11px',
+                            color: '#fff' 
+                          }} 
+                        />
+                        <Area type="monotone" dataKey="Call Volume" stroke="#6366f1" strokeWidth={2} fillOpacity={1} fill="url(#colorVolume)" />
+                        <Area type="monotone" dataKey="Avg WER (%)" stroke="#ef4444" strokeWidth={1.5} fill="none" />
+                      </AreaChart>
+                    </ResponsiveContainer>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
         </div>
       )}
 

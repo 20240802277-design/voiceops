@@ -322,8 +322,8 @@ class TestSmartFeatures:
 
         assert result.language == "hi-en"
         # The mock dialogue has Amit / swagat / refund questions
-        assert any("[REDACTED NAME]" in seg.text for seg in result.segments)
-        assert any("[REDACTED EMAIL]" in seg.text for seg in result.segments)
+        assert "[REDACTED NAME]" in result.redacted_transcript
+        assert "[REDACTED EMAIL]" in result.redacted_transcript
 
     def test_evaluate_alerts(self) -> None:
         """Verify alerts are triggered on high WER and frustrated customer keywords."""
